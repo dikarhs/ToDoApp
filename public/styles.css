@@ -43,7 +43,7 @@ body {
 .header {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: 16px;
 }
 
@@ -137,6 +137,7 @@ body {
 }
 
 .due-date-field {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -163,10 +164,36 @@ body {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.date-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
 .todo-form input[type="date"] {
-  width: auto;
+  flex: 1;
   padding: 8px 12px;
   font-size: 0.875rem;
+}
+
+.todo-form input[type="date"]:invalid:not(:focus)::-webkit-datetime-edit {
+  color: transparent;
+}
+
+.date-placeholder {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.todo-form input[type="date"]:focus+.date-placeholder,
+.todo-form input[type="date"]:valid+.date-placeholder {
+  display: none;
 }
 
 .todo-form input:focus {

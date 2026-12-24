@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do</title>
+  <title>Tugasku</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
   <main class="container">
     <header class="header">
-      <h1>To-Do</h1>
+      <h1>Tugasku</h1>
     </header>
 
     <section class="stats" aria-label="Task statistics">
@@ -28,15 +30,8 @@
         </div>
       </div>
       <div class="progress-row">
-        <div
-          id="progress-bar"
-          class="progress-track"
-          role="progressbar"
-          aria-label="Task completion"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
+        <div id="progress-bar" class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0"
+          aria-valuemax="100" aria-valuenow="0">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
         <span id="progress-label" class="progress-label">0% complete</span>
@@ -45,22 +40,14 @@
 
     <form id="todo-form" class="todo-form" autocomplete="off" novalidate>
       <label for="todo-input" class="sr-only">New task title</label>
-      <input
-        id="todo-input"
-        type="text"
-        placeholder="Add a new task..."
-        maxlength="200"
-        required
-      />
+      <input id="todo-input" type="text" placeholder="Add a new task..." maxlength="200" required />
       <div class="todo-form-row">
         <div class="due-date-field">
           <label for="todo-due-date" class="due-date-label">Due date *</label>
-          <input
-            id="todo-due-date"
-            type="date"
-            aria-label="Due date"
-            required
-          />
+          <div class="date-input-wrapper">
+            <input id="todo-due-date" type="date" aria-label="Due date" required />
+            <span class="date-placeholder" aria-hidden="true">Enter date</span>
+          </div>
         </div>
         <button type="submit" class="add-btn">Add</button>
       </div>
@@ -77,4 +64,5 @@
 
   <script src="/app.js"></script>
 </body>
+
 </html>
